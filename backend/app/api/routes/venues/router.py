@@ -4,18 +4,21 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import col, func, select
 
 from app.api.deps import CurrentUser, SessionDep, get_current_active_superuser
-from app.models import (
-    Message,
-    Venue,
+from app.api.routes.schemas import Message
+from app.api.routes.venues.schemas import (
     VenueCreate,
     VenuePublic,
     VenuesPublic,
     VenueUpdate,
 )
+from app.core.models import (
+    Venue,
+)
 
 router = APIRouter(prefix="/venues", tags=["venues"])
 
 
+# TODO: reading venues doesn't need to be an authenticated route
 @router.get("/", response_model=VenuesPublic)
 def read_venues(
     session: SessionDep, _: CurrentUser, skip: int = 0, limit: int = 100
@@ -31,6 +34,7 @@ def read_venues(
     )
 
 
+# TODO: reading venues doesn't need to be an authenticated route
 @router.get("/{venue_id}", response_model=VenuePublic)
 def read_venue(venue_id: int, session: SessionDep, _: CurrentUser) -> Any:
     """
@@ -63,9 +67,7 @@ def create_venue(*, session: SessionDep, venue_in: VenueCreate) -> Any:
     dependencies=[Depends(get_current_active_superuser)],
     response_model=VenuePublic,
 )
-def update_venue(
-    *, session: SessionDep, venue_id: int, venue_in: VenueUpdate
-) -> Any:
+def update_venue(*, session: SessionDep, venue_id: int, venue_in: VenueUpdate) -> Any:
     """
     Update a venue.
     """

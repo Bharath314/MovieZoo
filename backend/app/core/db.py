@@ -1,9 +1,10 @@
 from sqlalchemy.engine.base import Engine
 from sqlmodel import Session, SQLModel, create_engine, select
 
+from app.api.routes.users.schemas import UserCreate
 from app.core.config import settings
+from app.core.models import User
 from app.core.security import get_password_hash
-from app.models import User, UserCreate
 
 # TODO: move to config
 sqlite_file_name = "database.db"

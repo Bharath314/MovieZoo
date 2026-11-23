@@ -10,6 +10,7 @@ from app.core.config import settings
 password_hash = PasswordHash((Argon2Hasher(),))
 
 
+# TODO: move to settings
 ALGORITHM = "HS256"
 
 

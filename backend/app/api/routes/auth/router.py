@@ -6,15 +6,16 @@ from fastapi.security import OAuth2PasswordRequestForm
 from sqlmodel import Session, select
 
 from app.api.deps import CurrentUser, SessionDep
+from app.api.routes.auth.schemas import Token
+from app.api.routes.users.schemas import UserPublic
 from app.core import security
 from app.core.config import settings
-from app.core.security import verify_password
-from app.models import (
-    Token,
+from app.core.models import (
     User,
-    UserPublic,
 )
+from app.core.security import verify_password
 
+# TODO: calculate dummy hash dynamically from set algorithm
 DUMMY_HASH = "$argon2id$v=19$m=65536,t=3,p=4$MjQyZWE1MzBjYjJlZTI0Yw$YTU4NGM5ZTZmYjE2NzZlZjY0ZWY3ZGRkY2U2OWFjNjk"
 
 

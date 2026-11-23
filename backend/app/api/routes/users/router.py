@@ -9,11 +9,9 @@ from app.api.deps import (
     SessionDep,
     get_current_active_superuser,
 )
-from app.core.security import get_password_hash, verify_password
-from app.models import (
-    Message,
+from app.api.routes.schemas import Message
+from app.api.routes.users.schemas import (
     UpdatePassword,
-    User,
     UserCreate,
     UserPublic,
     UserRegister,
@@ -21,6 +19,10 @@ from app.models import (
     UserUpdate,
     UserUpdateMe,
 )
+from app.core.models import (
+    User,
+)
+from app.core.security import get_password_hash, verify_password
 
 router = APIRouter(prefix="/users", tags=["users"])
 
@@ -116,6 +118,7 @@ def read_user_me(current_user: CurrentUser) -> Any:
     return current_user
 
 
+# TODO: prevent deletion of admin user
 @router.delete("/me", response_model=Message)
 def delete_user_me(session: SessionDep, current_user: CurrentUser) -> Any:
     """
@@ -166,6 +169,7 @@ def read_user_by_id(
     return user
 
 
+# TODO: prevent update of superuser email
 @router.patch(
     "/{user_id}",
     dependencies=[Depends(get_current_active_superuser)],
@@ -198,6 +202,7 @@ def update_user(
     return db_user
 
 
+# TODO: Prevent deletion of superuser
 @router.delete("/{user_id}", dependencies=[Depends(get_current_active_superuser)])
 def delete_user(
     session: SessionDep, current_user: CurrentUser, user_id: uuid.UUID

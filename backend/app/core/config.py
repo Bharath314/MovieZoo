@@ -1,6 +1,6 @@
 from typing import Annotated, Literal
 
-from pydantic import AnyUrl, EmailStr, HttpUrl, UrlConstraints
+from pydantic import AnyUrl, EmailStr, UrlConstraints
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 SQLiteDsn = Annotated[
@@ -18,9 +18,10 @@ class Settings(BaseSettings):
     FASTAPI_ENV: Literal["development"] | None = "development"
 
     PROJECT_NAME: str = "MovieZoo API"
-    SENTRY_DSN: HttpUrl | None = None
+    # TODO: look into this later
+    # SENTRY_DSN: HttpUrl | None = None
     DATABASE_URL: SQLiteDsn = "sqlite:///database.db"
-    FIRST_SUPERUSER: EmailStr = "abc@xyz.com"
+    FIRST_SUPERUSER: EmailStr = "admin@moviezoo.com"
     FIRST_SUPERUSER_PASSWORD: str = "12345678"
 
 
