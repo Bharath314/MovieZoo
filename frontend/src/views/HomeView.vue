@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useAuthStore } from '@/stores/auth';
 import { MegaMenu, Button } from 'openvue';
-import { RouterLink, RouterView } from 'vue-router';
+import { RouterLink } from 'vue-router';
 
 const authStore = useAuthStore();
 </script>
@@ -49,30 +49,9 @@ const authStore = useAuthStore();
 </template>
 
 <style scoped>
-nav {
-  display: flex;
-  gap: 0.5rem;
-}
-
 .brand {
   color: inherit;
   text-decoration: none;
-}
-
-nav {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.brand {
-  color: inherit;
-  text-decoration: none;
-}
-
-.landing {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
 }
 
 .hero {
