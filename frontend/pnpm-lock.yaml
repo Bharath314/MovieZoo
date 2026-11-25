@@ -23,6 +23,9 @@ importers:
 
   .:
     dependencies:
+      '@openvue/forms':
+        specifier: ^1.1.1
+        version: 1.1.1(vue@3.6.0-rc.16(typescript@6.0.3))
       '@openvue/openicons':
         specifier: ^1.1.0
         version: 1.1.0
@@ -38,6 +41,9 @@ importers:
       pinia:
         specifier: ^4.0.2
         version: 4.0.2(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.6.0-rc.16(typescript@6.0.3))
+      valibot:
+        specifier: ^1.5.0
+        version: 1.5.0(typescript@6.0.3)
       vue:
         specifier: rc
         version: 3.6.0-rc.16(typescript@6.0.3)
@@ -451,6 +457,10 @@ packages:
   '@one-ini/wasm@0.1.1':
     resolution: {integrity: sha512-XuySG1E38YScSJoMlqovLru4KTUNSjgVTIjyh7qMX6aNN5HY5Ct5LhRJdxO79JtTzKfzV/bnWpz+zquYrISsvw==}
 
+  '@openuxkit/forms@1.0.0':
+    resolution: {integrity: sha512-0HgeZvIFX2yah16dc4KXoBlPZdMbK75MMOPFx7DGo6fG/R1Ds0ohNW08E1Kynlfiu+LMAxZ1KAS2e0JwmsF5ZQ==}
+    engines: {node: '>=12.11.0'}
+
   '@openuxkit/styled@1.0.0':
     resolution: {integrity: sha512-tXPv00g3qlhZJkDMMK2vxYFQldO5T6Y5HRISU+dfJ3/I1bV8JNx93N1aJb2SQN1xlrO/2UhsISDFYPTVMwXUFQ==}
     engines: {node: '>=12.11.0'}
@@ -470,6 +480,10 @@ packages:
     engines: {node: '>=12.11.0'}
     peerDependencies:
       vue: ^3.5.0
+
+  '@openvue/forms@1.1.1':
+    resolution: {integrity: sha512-IxJ8u1X44pnPSQONyvJOyzc5eZe0GGfQ8qc0W5Uv7qCEr9aATcjY02VgHRyFZC5U25F96w5pw3Mp2xL0nk0kAA==}
+    engines: {node: '>=12.11.0'}
 
   '@openvue/icons@1.1.1':
     resolution: {integrity: sha512-2dVYu9TjPb2E/11wqVwprB58HS5rAaThhrAFkDCrUv+NlCrwIF3MwHh+Pc7oP1cTlxfH1UNTzAjPftxyBH8DUA==}
@@ -2217,6 +2231,14 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
+  valibot@1.5.0:
+    resolution: {integrity: sha512-nil6AkP2TChWL43Z5uJ6GTxX01CUA+g8LWUM+N/rB9NBbkUMaUsi9PUNzlUPgoKASgmx9f7eGOYpJ04/fSa6FQ==}
+    peerDependencies:
+      typescript: '>=5'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   vite-dev-rpc@2.0.0:
     resolution: {integrity: sha512-yKwbTwdHKSD2k/aGqyWpPHepo45OQc8lH3/6IfT4ZqeKE26ooKvi4WIEKzqWav8v+9Is8u1k8q54hvOmqASazA==}
     peerDependencies:
@@ -2818,6 +2840,10 @@ snapshots:
 
   '@one-ini/wasm@0.1.1': {}
 
+  '@openuxkit/forms@1.0.0':
+    dependencies:
+      '@openuxkit/utils': 1.0.1
+
   '@openuxkit/styled@1.0.0':
     dependencies:
       '@openuxkit/utils': 1.0.1
@@ -2838,6 +2864,14 @@ snapshots:
       '@openuxkit/styles': 1.1.0
       '@openuxkit/utils': 1.0.1
       vue: 3.6.0-rc.16(typescript@6.0.3)
+
+  '@openvue/forms@1.1.1(vue@3.6.0-rc.16(typescript@6.0.3))':
+    dependencies:
+      '@openuxkit/forms': 1.0.0
+      '@openuxkit/utils': 1.0.1
+      '@openvue/core': 1.1.1(vue@3.6.0-rc.16(typescript@6.0.3))
+    transitivePeerDependencies:
+      - vue
 
   '@openvue/icons@1.1.1(vue@3.6.0-rc.16(typescript@6.0.3))':
     dependencies:
@@ -4378,6 +4412,10 @@ snapshots:
       punycode: 2.3.1
 
   util-deprecate@1.0.2: {}
+
+  valibot@1.5.0(typescript@6.0.3):
+    optionalDependencies:
+      typescript: 6.0.3
 
   vite-dev-rpc@2.0.0(vite@8.2.1(@types/node@24.13.3)(jiti@2.7.0)(yaml@2.9.0)):
     dependencies:
