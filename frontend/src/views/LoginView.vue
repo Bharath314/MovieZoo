@@ -16,11 +16,6 @@ interface Token {
   token_type: string
 }
 
-interface LoginValues {
-  username: string
-  password: string
-}
-
 const router = useRouter()
 const route = useRoute()
 const error = ref('')
